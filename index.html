@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felipe Ferrarez da Mata — Business Faculty Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1F3864;
+    --navy-light: #2a4d8c;
+    --navy-pale: #e8edf5;
+    --gold: #c49a2e;
+    --gold-light: #f0d080;
+    --gold-pale: #fdf7e8;
+    --text: #1a1a2e;
+    --text-mid: #444466;
+    --text-muted: #777799;
+    --border: #dde3ef;
+    --surface: #f8f9fc;
+    --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ── NAV ─────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    padding: 0 max(2rem, calc(50% - 680px));
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px max(2rem, calc(50% - 680px)) 80px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, #e8edf5 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 780px; position: relative; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--navy-pale);
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-mid);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    padding: 13px 28px;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--navy-light); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    padding: 12px 28px;
+    border: 1.5px solid var(--navy);
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: var(--navy-pale); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    max-width: 130px;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION SCAFFOLDING ─────────────────────────── */
+  section {
+    padding: 90px max(2rem, calc(50% - 680px));
+  }
+  section:nth-child(even) { background: var(--surface); }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-mid);
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── ABOUT ────────────────────────────────────────── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-text p {
+    color: var(--text-mid);
+    margin-bottom: 1.2rem;
+    font-size: 0.97rem;
+    line-height: 1.8;
+  }
+  .about-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    padding: 1.2rem 1.4rem;
+    border-radius: 0 4px 4px 0;
+  }
+  .sidebar-card-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+  }
+  .sidebar-card-content {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.5rem; }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 2px;
+    background: var(--navy-pale);
+    color: var(--navy);
+  }
+  .tag.gold { background: var(--gold-pale); color: #7a5c10; }
+
+  /* ── TEACHING ─────────────────────────────────────── */
+  .course-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    transition: box-shadow 0.2s;
+  }
+  .course-card:hover { box-shadow: 0 4px 20px rgba(31,56,100,0.08); }
+  .course-code {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+  .course-name {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .course-inst {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+  .course-desc {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+  }
+
+  /* ── CASE STUDIES ─────────────────────────────────── */
+  .case-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .case-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+  .case-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--border);
+    line-height: 1;
+    padding-top: 3px;
+    user-select: none;
+  }
+  .case-title {
+    font-weight: 600;
+    font-size: 0.97rem;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+  .case-desc {
+    font-size: 0.87rem;
+    color: var(--text-mid);
+    line-height: 1.65;
+    margin-bottom: 0.7rem;
+  }
+  .case-tools { display: flex; flex-wrap: wrap; gap: 5px; }
+  .case-tool {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  /* ── AI SECTION ────────────────────────────────────── */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .ai-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    border-radius: 4px;
+    position: relative;
+  }
+  .ai-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 4px 4px 0 0;
+  }
+  .ai-card.copilot::before { background: #0078d4; }
+  .ai-card.claude::before { background: #c49a2e; }
+  .ai-card.gpt::before { background: #10a37f; }
+  .ai-platform {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .ai-sub {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+  .ai-uses { list-style: none; }
+  .ai-uses li {
+    font-size: 0.85rem;
+    color: var(--text-mid);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    padding-left: 1rem;
+    position: relative;
+  }
+  .ai-uses li:last-child { border-bottom: none; }
+  .ai-uses li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.75rem;
+    top: 5px;
+  }
+
+  /* ── FRAMEWORKS ─────────────────────────────────────── */
+  .framework-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .fw-card {
+    background: var(--navy);
+    color: var(--white);
+    padding: 1.5rem 1.2rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .fw-name {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+  }
+  .fw-desc { font-size: 0.78rem; color: rgba(255,255,255,0.7); line-height: 1.5; }
+
+  /* ── CREDENTIALS ─────────────────────────────────────── */
+  .cred-list { display: flex; flex-direction: column; gap: 1px; }
+  .cred-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cred-item:last-child { border-bottom: none; }
+  .cred-deg { font-weight: 600; font-size: 0.93rem; color: var(--navy); }
+  .cred-inst { font-size: 0.85rem; color: var(--text-muted); margin-top: 2px; }
+  .cred-year { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+
+  /* ── CONTACT ─────────────────────────────────────────── */
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-text h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+  .contact-text p { color: var(--text-mid); font-size: 0.97rem; margin-bottom: 1.5rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.9rem; color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-link:hover { text-decoration: underline; }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--navy-pale);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+  .contact-availability {
+    background: var(--navy);
+    color: var(--white);
+    padding: 2rem;
+    border-radius: 4px;
+  }
+  .avail-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    margin-bottom: 0.8rem;
+    color: var(--gold-light);
+  }
+  .avail-item { font-size: 0.88rem; color: rgba(255,255,255,0.8); padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .avail-item:last-child { border-bottom: none; }
+  .avail-item strong { color: var(--white); }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem 2rem;
+    font-size: 0.8rem;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .about-grid, .contact-inner, .course-grid, .ai-grid { grid-template-columns: 1fr; }
+    .framework-grid { grid-template-columns: repeat(2, 1fr); }
+    .case-item { grid-template-columns: 1fr; }
+    .case-num { display: none; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+  }
+
+  /* ── ANIMATIONS ─────────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.15s; }
+  .hero-sub { animation-delay: 0.25s; }
+  .hero-cta { animation-delay: 0.35s; }
+  .hero-stats { animation-delay: 0.45s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Felipe Ferrarez da Mata</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#cases">Case Studies</a>
+    <a href="#ai">AI in Class</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">Business Faculty Portfolio</span>
+    <h1>Management.<br>Strategy. <em>Applied.</em></h1>
+    <p class="hero-sub">Business instructor specializing in Applied Strategic Management, Management Skills, and AI in Business — teaching at Langara and Douglas College with 15+ years of real industry leadership behind every case study.</p>
+    <div class="hero-cta">
+      <a href="#teaching" class="btn-primary">View Teaching Work</a>
+      <a href="mailto:felipeferrarezdamata@gmail.com" class="btn-secondary">Get In Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years leading business operations & strategy</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">BC post-secondary institutions</div>
+      </div>
+      <div>
+        <div class="stat-num">2</div>
+        <div class="stat-label">Graduate degrees in strategy & management</div>
+      </div>
+      <div>
+        <div class="stat-num">Burnaby</div>
+        <div class="stat-label">Based locally — available from June 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <div class="section-title">Industry experience that walks into the classroom.</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I teach business the way I ran it — using real competitive pressures, actual strategic trade-offs, and the same analytical frameworks I applied as a Regional Business Manager overseeing operations across two Brazilian states for over a decade.</p>
+      <p>My courses at Douglas College and Langara College are built around applied case analysis: students work through Porter's Five Forces on live Canadian companies, run PESTLE frameworks on industries they recognize, and practice strategic decision-making in the same conditions real managers face. Theory comes after the case, not before.</p>
+      <p>I hold an MBA and a Master's in Marketing, Strategy and Operations, along with the BC Provincial Instructor Diploma (PIDP). I integrate AI tools — Microsoft Copilot, Claude, and ChatGPT — directly into business analysis tasks, teaching students to use these platforms the way practitioners do: to accelerate analysis, stress-test strategy, and generate options under ambiguity.</p>
+      <p>I am based in Burnaby, BC and available to begin from June 2026.</p>
+    </div>
+    <div class="about-sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Teaching Specializations</div>
+        <div class="sidebar-card-content">
+          <div class="tag-row">
+            <span class="tag">Strategic Management</span>
+            <span class="tag">Management Policy</span>
+            <span class="tag">Management Skills</span>
+            <span class="tag">Principles of Management</span>
+            <span class="tag">AI in Business</span>
+            <span class="tag">Human Resources Management</span>
+            <span class="tag">Competitive Analysis</span>
+            <span class="tag">Organizational Behaviour</span>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">AI Tools — Applied in Class</div>
+        <div class="sidebar-card-content">
+          <div class="tag-row">
+            <span class="tag gold">Microsoft Copilot</span>
+            <span class="tag gold">Claude (Anthropic)</span>
+            <span class="tag gold">ChatGPT (OpenAI)</span>
+            <span class="tag gold">Gamma AI</span>
+            <span class="tag gold">Napkin AI</span>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Languages</div>
+        <div class="sidebar-card-content" style="font-size:0.88rem; color:var(--text-mid);">English · Portuguese (Fluent) · Spanish (Professional) · French (Elementary)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING -->
+<section id="teaching">
+  <div class="section-label">Courses Taught</div>
+  <div class="section-title">Active teaching across strategy, management &amp; HRM.</div>
+  <p class="section-intro">Current and recent course delivery across Langara College and Douglas College — aligned directly with BUSA program areas including BUSA 7900, BUSA 4800, BUSA 7250, and BUSA 2005.</p>
+
+  <div class="course-grid">
+    <div class="course-card">
+      <div class="course-code">Langara College · GBSC 1003</div>
+      <div class="course-name">Human Resources Management</div>
+      <div class="course-inst">Continuing Studies · Summer 2026 · In Progress</div>
+      <div class="course-desc">Applied HR strategy with case-based modules on workforce planning, performance management, employment standards, and accommodation. Students analyze real Canadian employer cases and make evidence-based HR recommendations.</div>
+    </div>
+    <div class="course-card">
+      <div class="course-code">Douglas College · Business Strategy</div>
+      <div class="course-name">Business Strategy &amp; Competitive Analysis</div>
+      <div class="course-inst">2024 – 2025 · New Westminster</div>
+      <div class="course-desc">Full strategic management course using SWOT, PESTLE, Porter's Five Forces, and value chain analysis applied to live Canadian and global companies. In-class strategy simulations and group-based competitive intelligence exercises.</div>
+    </div>
+    <div class="course-card">
+      <div class="course-code">Douglas College · Organizational Management</div>
+      <div class="course-name">Organizational Management</div>
+      <div class="course-inst">2024 – 2025 · New Westminster</div>
+      <div class="course-desc">Management skills and organizational behaviour with a focus on decision-making under uncertainty, leadership styles, change management, and applied ethics. Case studies drawn from Canadian enterprises and SMEs.</div>
+    </div>
+    <div class="course-card">
+      <div class="course-code">Langara College · Entrepreneurship</div>
+      <div class="course-name">Entrepreneurship &amp; New Venture Strategy</div>
+      <div class="course-inst">2024 – 2026 · Vancouver</div>
+      <div class="course-desc">Venture feasibility analysis, business model design, competitive positioning, and pitch development. Students conduct market research and validate strategy using AI-assisted analysis tools alongside traditional frameworks.</div>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:2.5rem;">Strategic Frameworks Applied in Teaching</div>
+  <div class="framework-grid" style="margin-top:1rem;">
+    <div class="fw-card">
+      <div class="fw-name">Porter's Five Forces</div>
+      <div class="fw-desc">Industry structure analysis applied to Canadian retail, tech, and resource sectors</div>
+    </div>
+    <div class="fw-card">
+      <div class="fw-name">PESTLE</div>
+      <div class="fw-desc">Macro-environment scanning used in group strategy simulations</div>
+    </div>
+    <div class="fw-card">
+      <div class="fw-name">SWOT &amp; Value Chain</div>
+      <div class="fw-desc">Integrated competitive analysis on live company cases</div>
+    </div>
+    <div class="fw-card">
+      <div class="fw-name">Scenario Planning</div>
+      <div class="fw-desc">Strategic option generation under uncertainty, enhanced with AI tools</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases">
+  <div class="section-label">Applied Learning</div>
+  <div class="section-title">Case studies from the classroom.</div>
+  <p class="section-intro">A sample of real in-class case work designed to bridge strategic theory with practitioner judgment — the same approach I apply in every management course I teach.</p>
+
+  <div class="case-list">
+    <div class="case-item">
+      <div class="case-num">01</div>
+      <div>
+        <div class="case-title">Canadian Retailer Strategic Positioning — Competitive Landscape Shift</div>
+        <div class="case-desc">Student teams applied Porter's Five Forces to analyze competitive pressure on a Canadian mid-market retailer facing e-commerce disruption and changing consumer behaviour. Teams developed strategic option sets and presented board-level recommendations with supporting data. Used ChatGPT for secondary market research acceleration and Claude for options stress-testing.</div>
+        <div class="case-tools">
+          <span class="case-tool">Porter's Five Forces</span>
+          <span class="case-tool">Competitive Strategy</span>
+          <span class="case-tool">ChatGPT</span>
+          <span class="case-tool">Group Simulation</span>
+          <span class="case-tool">Board Presentation Format</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">02</div>
+      <div>
+        <div class="case-title">SME Expansion Decision — PESTLE &amp; Scenario Planning</div>
+        <div class="case-desc">A BC-based SME considering expansion into a new provincial market. Students conducted a full PESTLE analysis, identified key risk drivers, and developed three strategic scenarios (optimistic, base, downside). Final deliverable was a strategic recommendation memo — mirroring the real-world output of a strategy analyst or management consultant.</div>
+        <div class="case-tools">
+          <span class="case-tool">PESTLE Framework</span>
+          <span class="case-tool">Scenario Planning</span>
+          <span class="case-tool">Risk Analysis</span>
+          <span class="case-tool">Executive Memo Format</span>
+          <span class="case-tool">Microsoft Copilot</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">03</div>
+      <div>
+        <div class="case-title">Manager Performance Conversation — Applied Management Skills</div>
+        <div class="case-desc">Role-play simulation placing students as managers navigating a performance issue with a direct report. Grounded in real HR management scenarios from the course curriculum, with consequence branches for each decision path. Debrief discussion connected outcomes to duty-to-document obligations and employment standards — bridging management skills with HR and policy literacy.</div>
+        <div class="case-tools">
+          <span class="case-tool">Management Skills</span>
+          <span class="case-tool">Role Play / Simulation</span>
+          <span class="case-tool">HR Integration</span>
+          <span class="case-tool">Branching Decisions</span>
+          <span class="case-tool">Debrief Framework</span>
+        </div>
+      </div>
+    </div>
+    <div class="case-item">
+      <div class="case-num">04</div>
+      <div>
+        <div class="case-title">AI-Assisted Competitive Intelligence — Practical Workshop</div>
+        <div class="case-desc">Students used Claude and ChatGPT to generate initial competitive intelligence on a real industry, then evaluated the outputs for accuracy, bias, and gaps — developing critical AI literacy alongside strategic analysis skills. The exercise built confidence in using AI as a professional tool while reinforcing the judgment required to validate AI-generated outputs before acting on them.</div>
+        <div class="case-tools">
+          <span class="case-tool">AI Literacy</span>
+          <span class="case-tool">Competitive Intelligence</span>
+          <span class="case-tool">Claude</span>
+          <span class="case-tool">ChatGPT</span>
+          <span class="case-tool">Critical Evaluation</span>
+          <span class="case-tool">Applied AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai">
+  <div class="section-label">AI in Business Education</div>
+  <div class="section-title">Teaching students to work with AI — not just talk about it.</div>
+  <p class="section-intro">I integrate generative AI tools directly into business analysis tasks. Students learn when to use each tool, how to evaluate its outputs critically, and where human judgment remains irreplaceable.</p>
+
+  <div class="ai-grid">
+    <div class="ai-card copilot">
+      <div class="ai-platform">Microsoft Copilot</div>
+      <div class="ai-sub">Microsoft 365 ecosystem</div>
+      <ul class="ai-uses">
+        <li>PESTLE research acceleration for class cases</li>
+        <li>Data summarization for strategy workshops</li>
+        <li>Draft strategic memos for student review</li>
+        <li>Embedded in Excel / Word workflow exercises</li>
+        <li>Prompt design practice for business tasks</li>
+      </ul>
+    </div>
+    <div class="ai-card claude">
+      <div class="ai-platform">Claude (Anthropic)</div>
+      <div class="ai-sub">Anthropic · Claude Sonnet</div>
+      <ul class="ai-uses">
+        <li>Strategic options stress-testing in case work</li>
+        <li>Long-document analysis and synthesis</li>
+        <li>Course material design and iteration</li>
+        <li>Nuanced reasoning tasks in ethics cases</li>
+        <li>Comparative AI output evaluation exercises</li>
+      </ul>
+    </div>
+    <div class="ai-card gpt">
+      <div class="ai-platform">ChatGPT (OpenAI)</div>
+      <div class="ai-sub">OpenAI · GPT-4o</div>
+      <ul class="ai-uses">
+        <li>Competitive market research acceleration</li>
+        <li>Case study framing and first-draft generation</li>
+        <li>Student scenario-building workshops</li>
+        <li>AI output comparison vs Claude / Copilot</li>
+        <li>Brainstorming strategic alternatives quickly</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="background: var(--navy-pale); border-left: 3px solid var(--navy); padding: 1.4rem 1.6rem; border-radius: 0 4px 4px 0; margin-top: 1rem;">
+    <div style="font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.93rem;">My approach to AI in business courses</div>
+    <div style="font-size: 0.88rem; color: var(--text-mid); line-height: 1.7;">I position AI tools as accelerants for analysis — not substitutes for judgment. Students learn to prompt effectively, evaluate critically, and know when to override. That is the AI literacy a business graduate needs in 2026.</div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials" style="background: var(--white);">
+  <div class="section-label">Qualifications</div>
+  <div class="section-title">Education &amp; professional credentials.</div>
+
+  <div class="cred-list">
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Provincial Instructor Diploma Program (PIDP) — In Progress</div>
+        <div class="cred-inst">Vancouver Community College</div>
+      </div>
+      <div class="cred-year">2024 – Present</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Certificate, Digital Learning for Innovative Teaching</div>
+        <div class="cred-inst">Vancouver Community College</div>
+      </div>
+      <div class="cred-year">2025 – Present</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Certificate, Train the Trainer</div>
+        <div class="cred-inst">Vancouver Community College</div>
+      </div>
+      <div class="cred-year">2025</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Master of Business Administration (MBA)</div>
+        <div class="cred-inst">University Canada West</div>
+      </div>
+      <div class="cred-year">2021</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Master's Degree, Marketing, Strategy and Operations</div>
+        <div class="cred-inst">Universidade Federal de Minas Gerais</div>
+      </div>
+      <div class="cred-year">2016</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Post-Graduate Diploma, Business Administration</div>
+        <div class="cred-inst">Fundação Dom Cabral</div>
+      </div>
+      <div class="cred-year">2011</div>
+    </div>
+    <div class="cred-item">
+      <div>
+        <div class="cred-deg">Bachelor's Degree, Economics</div>
+        <div class="cred-inst">Universidade Federal de Minas Gerais</div>
+      </div>
+      <div class="cred-year">2009</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-text">
+      <div class="section-label">Contact</div>
+      <h2>Open to faculty &amp; teaching roles.</h2>
+      <p>Targeting regular and sessional instructor roles in Business Administration, Strategic Management, Management Skills, and Applied AI at post-secondary institutions in Metro Vancouver. Based locally in Burnaby.</p>
+      <div class="contact-links">
+        <a href="mailto:felipeferrarezdamata@gmail.com" class="contact-link">
+          <span class="contact-icon">✉</span>
+          felipeferrarezdamata@gmail.com
+        </a>
+        <a href="https://linkedin.com/in/fdamata" class="contact-link" target="_blank">
+          <span class="contact-icon">in</span>
+          linkedin.com/in/fdamata
+        </a>
+        <a href="tel:+12365136962" class="contact-link">
+          <span class="contact-icon">☎</span>
+          +1 236-513-6962
+        </a>
+      </div>
+    </div>
+    <div class="contact-availability">
+      <div class="avail-title">Availability &amp; Fit</div>
+      <div class="avail-item"><strong>Location</strong> — Burnaby, BC (BCIT campus nearby)</div>
+      <div class="avail-item"><strong>Start</strong> — Available from June 1, 2026</div>
+      <div class="avail-item"><strong>Format</strong> — In-person, hybrid, or online delivery</div>
+      <div class="avail-item"><strong>Team teaching</strong> — Experienced leading instructor teams</div>
+      <div class="avail-item"><strong>Courses ready</strong> — Strategy, Management Skills, Principles of Management, AI Applications</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Felipe Ferrarez da Mata · Business Faculty Portfolio · Burnaby, BC
+</footer>
+
+</body>
+</html>
